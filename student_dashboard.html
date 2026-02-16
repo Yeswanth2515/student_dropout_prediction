@@ -1,0 +1,37 @@
+<h2>Student Dashboard</h2>
+
+<h3>My Profile</h3>
+<p><b>ID:</b> {{ student[0] }}</p>
+<p><b>Name:</b> {{ student[1] }}</p>
+<p><b>Department:</b> {{ student[2] }}</p>
+<p><b>Year:</b> {{ student[3] }}</p>
+<p><b>Distance from College:</b> {{ student[4] }} km</p>
+
+<h3>My Academic History</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Semester</th>
+        <th>Attendance (%)</th>
+        <th>GPA</th>
+        <th>Backlogs</th>
+    </tr>
+    {% for sem in semesters %}
+    <tr>
+        <td>{{ sem[0] }}</td>
+        <td>{{ sem[1] }}</td>
+        <td>{{ sem[2] }}</td>
+        <td>{{ sem[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Dropout Risk Prediction</h3>
+{% if prediction %}
+<p><b>Probability:</b> {{ prediction[0] }}</p>
+<p><b>Risk Level:</b> {{ prediction[1] }}</p>
+{% else %}
+<p>Prediction not available</p>
+{% endif %}
+
+<br>
+<a href="/logout">Logout</a>

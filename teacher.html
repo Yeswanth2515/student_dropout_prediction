@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='teacher.css') }}">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="title">Student Early Dropout Prediction and Intervention System</div>
+    <a href="/logout" class="logout-btn">Log Out</a>
+</div>
+
+<div class="container">
+
+    <h2>Teacher Dashboard</h2>
+    <p class="logged">Logged in as: <b>{{ session['username'] }}</b></p>
+
+    <div class="student-grid">
+        {% for s in students %}
+        <a href="/teacher/student/{{ s[0] }}" class="student-card
+            {% if s[2]=='High' %}high
+            {% elif s[2]=='Medium' %}medium
+            {% else %}low{% endif %}
+        ">
+            <h3>{{ s[1] }}</h3>
+            <p>ID: {{ s[0] }}</p>
+
+            <span class="badge">
+                {{ s[2] or 'Not Predicted' }}
+            </span>
+
+            <p class="action">
+                {% if s[2]=='High' %}
+                    Counseling Required
+                {% elif s[2]=='Medium' %}
+                    Monitor Progress
+                {% else %}
+                    Performing Well
+                {% endif %}
+            </p>
+        </a>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

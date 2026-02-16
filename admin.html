@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+    <div class="title">Student Early Dropout Prediction and Intervention System</div>
+    <a href="/logout" class="logout-btn">Log Out</a>
+</div>
+
+<div class="container">
+
+    <h2>Admin Dashboard</h2>
+    <p class="logged">Logged in as: <b>{{ session['username'] }}</b></p>
+
+    <!-- ================= GRID ================= -->
+    <div class="admin-grid">
+
+        <!-- ===== TEACHERS ===== -->
+        <div class="card">
+            <h3>Teachers</h3>
+            <ul class="list">
+                {% for t in teachers %}
+                <li>
+                    <span>{{ t[1] }}</span>
+                    <span class="badge teacher">Teacher</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- ===== STUDENTS ===== -->
+        <div class="card">
+            <h3>Students</h3>
+            <ul class="list">
+                {% for s in students %}
+                <li>
+                    <span>{{ s[1] }} ({{ s[0] }})</span>
+                    <span class="badge student">Student</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- ===== ASSIGN MENTOR ===== -->
+        <div class="card">
+            <h3>Assign Mentor</h3>
+
+            <form method="POST" action="/admin/assign">
+                <label>Student</label>
+                <select name="student_id" required>
+                    {% for s in students %}
+                    <option value="{{ s[0] }}">{{ s[1] }} ({{ s[0] }})</option>
+                    {% endfor %}
+                </select>
+
+                <label>Teacher</label>
+                <select name="mentor_id" required>
+                    {% for t in teachers %}
+                    <option value="{{ t[0] }}">{{ t[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Assign Mentor</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
